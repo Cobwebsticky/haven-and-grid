@@ -1,0 +1,66 @@
+[
+  {
+    "id": "pin-1",
+    "board": "small-space",
+    "badge": "Narrow Gap Storage",
+    "title": "Slim Rolling Storage Cart",
+    "description": "Slides effortlessly into tight gaps beside refrigerators, washers, or bathroom vanities to add multi-tier mobile storage.",
+    "link": "https://link.amazon/B07XYBiRv"
+  },
+  {
+    "id": "pin-2",
+    "board": "small-space",
+    "badge": "Vertical Door Space",
+    "title": "Over-the-Door Organizer",
+    "description": "Turns unused back-of-door space into deep, accessible pockets for toiletries, pantry staples, or everyday essentials—no drilling required.",
+    "link": "https://link.amazon/B077fb0gN"
+  },
+  {
+    "id": "pin-3",
+    "board": "kitchen-pantry",
+    "badge": "Cabinet & Sink Maximizer",
+    "title": "Pull-Out Under-Sink Organizer",
+    "description": "Two-tier sliding drawer design makes cleaning supplies and bottles easy to reach without digging around plumbing pipes.",
+    "link": "https://link.amazon/B08xskuDQ"
+  },
+  {
+    "id": "pin-4",
+    "board": "kitchen-pantry",
+    "badge": "Fridge & Shelf Clarity",
+    "title": "Clear Pantry Storage Bins",
+    "description": "Stackable, crystal-clear bins group snacks, cans, and dry goods together so you can see everything at a glance.",
+    "link": "https://link.amazon/B0cVFOHsg"
+  },
+  {
+    "id": "pin-5",
+    "board": "cord-clutter",
+    "badge": "Desk & Workstation",
+    "title": "Under-Desk Cable Management Tray",
+    "description": "Keeps power strips, adapters, and excess cords tucked neatly off the floor for a clean, distraction-free desk setup.",
+    "link": "https://link.amazon/B03BmObiW"
+  },
+  {
+    "id": "pin-6",
+    "board": "cord-clutter",
+    "badge": "Everyday Cable Hold",
+    "title": "Magnetic Cable Clips",
+    "description": "Snap-shut magnetic holders keep phone chargers and desk cables anchored right where you need them instead of slipping behind furniture.",
+    "link": "https://link.amazon/B0bt0ztSN"
+  },
+  {
+    "id": "pin-7",
+    "board": "closet-storage",
+    "badge": "Neat Shelf Stacks",
+    "title": "Acrylic Shelf Dividers",
+    "description": "Clip onto wood or wire closet shelves to keep folded sweaters, towels, and handbags upright without toppling over.",
+    "link": "https://link.amazon/B0eLNYeBs"
+  },
+  {
+    "id": "pin-8",
+    "board": "closet-storage",
+    "badge": "Seasonal Compression",
+    "title": "Vacuum Storage Bags",
+    "description": "Compress bulky comforters, winter coats, and spare bedding down to a fraction of their size for easy under-bed or top-shelf storage.",
+    "link": "https://link.amazon/B0cxH4xtj"
+  }
+]
