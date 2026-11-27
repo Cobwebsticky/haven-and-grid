@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haven &amp; Grid | Small Space &amp; Apartment Hacks</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #1c1d1f;
+      --muted: #5c6066;
+      --accent: #2f4f4f;
+      --accent-hover: #213838;
+      --border: #e5e2dc;
+      --banner-bg: #eef2f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .disclosure-bar {
+      background-color: var(--banner-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    header {
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .picks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 640px) {
+      .picks-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .pick-category {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .pick-card h3 {
+      font-size: 1.15rem;
+      line-height: 1.3;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+
+    .pick-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      text-align: center;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .info-box h2 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .info-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .info-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="disclosure-bar">
+    <strong>Affiliate Disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases.
+  </div>
+
+  <div class="container">
+    <header>
+      <span class="brand-tag">Haven &amp; Grid &bull; @havenandgridhome</span>
+      <h1>Small Space &amp; Apartment Hacks for Tight Rooms</h1>
+      <p class="subtitle">
+        Practical, renter-friendly storage ideas and compact home solutions designed to keep tight living spaces calm, functional, and clutter-free.
+      </p>
+    </header>
+
+    <main>
+      <h2 class="section-title">Curated Small-Space Essentials</h2>
+
+      <div class="picks-grid">
+        <article class="pick-card">
+          <div>
+            <span class="pick-category">Vertical Storage</span>
+            <h3>Over-the-Door Slim Pantry &amp; Utility Rack</h3>
+            <p>Uses unused door clearance to hold spices, cleaning bottles, or everyday essentials without taking up floor or cabinet space.</p>
+          </div>
+          <a class="cta-btn" href="#replace-with-affiliate-link-1" rel="nofollow sponsored">View on Amazon</a>
+        </article>
+
+        <article class="pick-card">
+          <div>
+            <span class="pick-category">Narrow Gaps</span>
+            <h3>Slim Rolling Gap Cart</h3>
+            <p>Slides into tight spots beside refrigerators, washing machines, or counters to turn dead inches into roll-out storage.</p>
+          </div>
+          <a class="cta-btn" href="#replace-with-affiliate-link-2" rel="nofollow sponsored">View on Amazon</a>
+        </article>
+
+        <article class="pick-card">
+          <div>
+            <span class="pick-category">Under-Sink Reset</span>
+            <h3>Pull-Out Under-Sink Sliding Organizer</h3>
+            <p>Keeps soaps, sponges, and refills visible and easy to reach around plumbing pipes in compact kitchens and baths.</p>
+          </div>
+          <a class="cta-btn" href="#replace-with-affiliate-link-3" rel="nofollow sponsored">View on Amazon</a>
+        </article>
+
+        <article class="pick-card">
+          <div>
+            <span class="pick-category">Renter-Friendly</span>
+            <h3>Damage-Free Adhesive Wall Hooks &amp; Caddies</h3>
+            <p>Adds hanging storage for keys, bags, and lightweight tools on walls or cabinets without drilling holes.</p>
+          </div>
+          <a class="cta-btn" href="#replace-with-affiliate-link-4" rel="nofollow sponsored">View on Amazon</a>
+        </article>
+
+        <article class="pick-card">
+          <div>
+            <span class="pick-category">Shelf Maximizer</span>
+            <h3>Stackable Clear Storage Bins</h3>
+            <p>Groups loose items into neat, stackable modules so shelves stay tidy and you can spot what you need at a glance.</p>
+          </div>
+          <a class="cta-btn" href="#replace-with-affiliate-link-5" rel="nofollow sponsored">View on Amazon</a>
+        </article>
+
+        <article class="pick-card">
+          <div>
+            <span class="pick-category">Multi-Use Space</span>
+            <h3>Folding Storage Ottoman or Bench</h3>
+            <p>Provides extra seating or a footrest while hiding throw blankets, extra linens, or seasonal items inside.</p>
+          </div>
+          <a class="cta-btn" href="#replace-with-affiliate-link-6" rel="nofollow sponsored">View on Amazon</a>
+        </article>
+      </div>
+
+      <section id="about" class="info-box">
+        <h2>About Haven &amp; Grid</h2>
+        <p>
+          Haven &amp; Grid shares practical home organization, decluttering, and small-space layout tips for apartments and compact homes.
+        </p>
+        <p>
+          <strong>Affiliate Disclosure:</strong> Haven &amp; Grid participates in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. As an Amazon Associate, I earn from qualifying purchases. Product availability and pricing are determined on Amazon at the time of viewing.
+        </p>
+      </section>
+
+      <section id="privacy" class="info-box">
+        <h2>Privacy Policy</h2>
+        <p>
+          This informational site does not directly collect personal account passwords or payment details on the page itself. If you click an external link—such as to Amazon—those third-party sites operate under their own privacy policies and cookie practices.
+        </p>
+        <p>
+          Standard web hosting logs or analytics may record basic technical connection data (such as browser type or referral source) to keep the site running reliably.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Haven &amp; Grid. All rights reserved.</span>
+      <div>
+        <a href="#about">Disclosure</a> &bull; <a href="#privacy">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
