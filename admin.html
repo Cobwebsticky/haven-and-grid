@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haven &amp; Grid Admin | Auto-Update Pins</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #1c1d1f;
+      --muted: #5c6066;
+      --accent: #2f4f4f;
+      --accent-hover: #213838;
+      --danger: #9e2a2b;
+      --border: #e5e2dc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 18px 60px;
+      line-height: 1.5;
+    }
+
+    .container { max-width: 780px; margin: 0 auto; }
+
+    h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .panel h2 { font-size: 1.1rem; margin-bottom: 14px; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    textarea { min-height: 76px; resize: vertical; }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--accent-hover); }
+
+    button.secondary {
+      background: #eef2f0;
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-left: 8px;
+    }
+
+    button.delete-btn {
+      background: var(--danger);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .status.ok { display: block; background: #e7f3ec; color: #1b5e37; }
+    .status.err { display: block; background: #fdecec; color: #8f1d1d; }
+
+    .pin-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pin-item:last-child { border-bottom: none; }
+    .pin-meta { font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Haven &amp; Grid Admin Panel</h1>
+    <p class="sub">Add or remove pins here—changes commit straight to <code>pins.json</code> on GitHub and update your live guide automatically.</p>
+
+    <!-- GitHub Connection Settings -->
+    <div class="panel">
+      <h2>1. GitHub Auto-Save Connection (Saved Locally in This Browser)</h2>
+      <div class="row">
+        <div class="field">
+          <label for="ghOwner">GitHub Username / Owner</label>
+          <input id="ghOwner" type="text" value="cobwebsticky" />
+        </div>
+        <div class="field">
+          <label for="ghRepo">Repository Name</label>
+          <input id="ghRepo" type="text" value="haven-and-grid" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="ghBranch">Branch</label>
+          <input id="ghBranch" type="text" value="main" />
+        </div>
+        <div class="field">
+          <label for="ghToken">Fine-Grained Personal Access Token (Contents: Read &amp; Write)</label>
+          <input id="ghToken" type="password" placeholder="github_pat_..." />
+        </div>
+      </div>
+      <button type="button" onclick="saveConfig()">Save Connection</button>
+      <button type="button" class="secondary" onclick="refreshList()">Load Current Pins</button>
+      <div id="cfgStatus" class="status"></div>
+    </div>
+
+    <!-- Add New Pin Form -->
+    <div class="panel">
+      <h2>2. Add New Pin / Product</h2>
+      <form id="addPinForm" onsubmit="addPin(event)">
+        <div class="row">
+          <div class="field">
+            <label for="board">Pinterest Board Section</label>
+            <select id="board" required>
+              <option value="small-space">Small Space &amp; Apartment Hacks</option>
+              <option value="kitchen-pantry">Kitchen &amp; Pantry Organization</option>
+              <option value="cord-clutter">Cord &amp; Clutter Control</option>
+              <option value="closet-storage">Closet &amp; Storage Reset</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="badge">Short Badge</label>
+            <input id="badge" type="text" placeholder="e.g., Countertop Saver" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="title">Product / Pin Title</label>
+          <input id="title" type="text" placeholder="e.g., Expandable Drawer Organizer" required />
+        </div>
+
+        <div class="field">
+          <label for="description">Short Description</label>
+          <textarea id="description" placeholder="One or two clear sentences on how it helps small spaces..." required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="link">Affiliate Link (<code>havenandgrid-20</code>)</label>
+          <input id="link" type="url" placeholder="https://link.amazon/..." required />
+        </div>
+
+        <button type="submit" id="submitBtn">Publish to GitHub Now</button>
+        <div id="pinStatus" class="status"></div>
+      </form>
+    </div>
+
+    <!-- Existing Pins List -->
+    <div class="panel">
+      <h2>3. Published Pins in <code>pins.json</code></h2>
+      <div id="existingPins">Loading...</div>
+    </div>
+  </div>
+
+  <script>
+    const FILE_PATH = "pins.json";
+    let currentPins = [];
+    let currentSha = null;
+
+    function loadConfig() {
+      const cfg = JSON.parse(localStorage.getItem("hg_gh_cfg") || "{}");
+      if (cfg.owner) document.getElementById("ghOwner").value = cfg.owner;
+      if (cfg.repo) document.getElementById("ghRepo").value = cfg.repo;
+      if (cfg.branch) document.getElementById("ghBranch").value = cfg.branch;
+      if (cfg.token) document.getElementById("ghToken").value = cfg.token;
+    }
+
+    function saveConfig() {
+      const cfg = {
+        owner: document.getElementById("ghOwner").value.trim(),
+        repo: document.getElementById("ghRepo").value.trim(),
+        branch: document.getElementById("ghBranch").value.trim() || "main",
+        token: document.getElementById("ghToken").value.trim()
+      };
+      localStorage.setItem("hg_gh_cfg", JSON.stringify(cfg));
+      showStatus("cfgStatus", "ok", "Connection settings saved in this browser.");
+      refreshList();
+    }
+
+    function getConfig() {
+      return {
+        owner: document.getElementById("ghOwner").value.trim(),
+        repo: document.getElementById("ghRepo").value.trim(),
+        branch: document.getElementById("ghBranch").value.trim() || "main",
+        token: document.getElementById("ghToken").value.trim()
+      };
+    }
+
+    function showStatus(elId, type, msg) {
+      const el = document.getElementById(elId);
+      el.className = `status ${type}`;
+      el.textContent = msg;
+    }
+
+    async function fetchRepoFile() {
+      const { owner, repo, branch, token } = getConfig();
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${FILE_PATH}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+      const headers = { Accept: "application/vnd.github+json" };
+      if (token) headers.Authorization = `Bearer ${token}`;
+
+      const res = await fetch(url, { headers, cache: "no-store" });
+      if (!res.ok) throw new Error(`GitHub read failed (${res.status}). Check repo name, branch, and token.`);
+      const data = await res.json();
+      currentSha = data.sha;
+      const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ""))));
+      currentPins = JSON.parse(decoded);
+      return currentPins;
+    }
+
+    async function pushRepoFile(updatedPins, commitMessage) {
+      const { owner, repo, branch, token } = getConfig();
+      if (!token) throw new Error("Please paste your GitHub Fine-Grained Personal Access Token first.");
+
+      await fetchRepoFile();
+
+      const jsonText = JSON.stringify(updatedPins, null, 2) + "\n";
+      const base64Content = btoa(unescape(encodeURIComponent(jsonText)));
+
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${FILE_PATH}`;
+      const res = await fetch(url, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: commitMessage,
+          content: base64Content,
+          sha: currentSha,
+          branch
+        })
+      });
+
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.message || `GitHub write failed (${res.status})`);
+      }
+
+      const result = await res.json();
+      currentSha = result.content.sha;
+      currentPins = updatedPins;
+      renderList();
+    }
+
+    async function refreshList() {
+      try {
+        await fetchRepoFile();
+        renderList();
+        showStatus("cfgStatus", "ok", `Loaded ${currentPins.length} pins from ${FILE_PATH}.`);
+      } catch (err) {
+        showStatus("cfgStatus", "err", err.message);
+      }
+    }
+
+    function renderList() {
+      const box = document.getElementById("existingPins");
+      if (!currentPins.length) {
+        box.innerHTML = "<p class='pin-meta'>No pins found yet.</p>";
+        return;
+      }
+
+      box.innerHTML = currentPins.map((p, idx) => `
+        <div class="pin-item">
+          <div>
+            <strong>${p.title}</strong>
+            <div class="pin-meta">Board: <code>${p.board}</code> &bull; ${p.link}</div>
+          </div>
+          <button type="button" class="delete-btn" onclick="deletePin(${idx})">Remove</button>
+        </div>
+      `).join("");
+    }
+
+    async function addPin(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+
+      try {
+        await fetchRepoFile();
+        const newPin = {
+          id: "pin-" + Date.now(),
+          board: document.getElementById("board").value,
+          badge: document.getElementById("badge").value.trim(),
+          title: document.getElementById("title").value.trim(),
+          description: document.getElementById("description").value.trim(),
+          link: document.getElementById("link").value.trim()
+        };
+
+        const nextList = [...currentPins, newPin];
+        await pushRepoFile(nextList, `Add pin: ${newPin.title}`);
+        document.getElementById("addPinForm").reset();
+        showStatus("pinStatus", "ok", `Added "${newPin.title}" and pushed to pins.json! Live site updates in ~30–60s.`);
+      } catch (err) {
+        showStatus("pinStatus", "err", err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function deletePin(index) {
+      const target = currentPins[index];
+      if (!target || !confirm(`Remove "${target.title}"?`)) return;
+      try {
+        const nextList = currentPins.filter((_, i) => i !== index);
+        await pushRepoFile(nextList, `Remove pin: ${target.title}`);
+        showStatus("pinStatus", "ok", `Removed "${target.title}" and updated pins.json.`);
+      } catch (err) {
+        showStatus("pinStatus", "err", err.message);
+      }
+    }
+
+    loadConfig();
+    refreshList();
+  </script>
+</body>
+</html>
